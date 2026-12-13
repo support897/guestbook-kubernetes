@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guestbook – v2</title>
+</head>
+<body>
+<h1>Guestbook – v2</h1>
+<p>Welcome to the Guestbook application. Enter a message and submit it.</p>
+<form id="guestbook-form">
+  <input type="text" id="message" placeholder="Enter your message" required>
+  <button type="submit">Submit</button>
+</form>
+<ul id="entries"></ul>
+<script>
+document.getElementById('guestbook-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  const input = document.getElementById('message');
+  const li = document.createElement('li');
+  li.textContent = input.value;
+  document.getElementById('entries').appendChild(li);
+  input.value = '';
+});
+</script>
+</body>
+</html>
